@@ -91,7 +91,7 @@ def main():
     if st.button("Generate Career Plan"):
         if not goal.strip():
            st.warning("Please enter or select your career goal.")
-            return
+           return
 
         display_name = name.strip() if name.strip() else "Friend"
             st.success(f"Thank you, {display_name}! Your career plan for '{goal}' is ready.")
