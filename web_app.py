@@ -94,7 +94,7 @@ def main():
            return
 
         display_name = name.strip() if name.strip() else "Friend"
-            st.success(f"Thank you, {display_name}! Your career plan for '{goal}' is ready.")
+        st.success(f"Thank you, {display_name}! Your career plan for '{goal}' is ready.")
 
         st.subheader("🗺️ Step-by-Step Career Roadmap")
         for step in get_roadmap(goal):
