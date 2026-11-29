@@ -109,7 +109,7 @@ def main():
             matched = [skill for skill in required if skill in user_skills]
             missing = [skill for skill in required if skill not in user_skills]
 
-           st.write(f"**Matched Skills ({len(matched)}/{len(required)}):** {', '.join(matched) if matched else 'None yet'}")
+            st.write(f"**Matched Skills ({len(matched)}/{len(required)}):** {', '.join(matched) if matched else 'None yet'}")
             st.write(f"**Missing Skills:** {', '.join(missing) if missing else 'No missing skills — great job!'}")
         else:
             st.write(f"**Your Skills:** {', '.join(user_skills) if user_skills else 'No skills entered'}")
