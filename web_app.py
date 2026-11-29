@@ -7,26 +7,26 @@ ROLE_SKILLS = {
 }
 
 ROADMAPS = {
-    "web developer": [
-        "Step 1: HTML, CSS aur JavaScript ke basics seekhein (3-4 weeks)",
-        "Step 2: Responsive websites aur 2-3 chotay projects banayein",
-        "Step 3: React ya Next.js framework seekhein",
-        "Step 4: Backend (Node.js ya Python Flask/FastAPI) aur Database samjhein",
-        "Step 5: Apna portfolio website bana kar GitHub par upload karein",
-    ],
-    "ai engineer": [
-        "Step 1: Python programming aur basic math/statistics mazboot karein",
-        "Step 2: NumPy, Pandas aur Data Visualization libraries seekhein",
-        "Step 3: Machine Learning algorithms (Scikit-learn) par kaam karein",
-        "Step 4: Deep Learning (PyTorch/TensorFlow) aur Generative AI APIs seekhein",
-        "Step 5: Real-world AI projects bana kar showcase karein",
+"web developer": [
+            "Step 1: Learn the fundamentals of HTML, CSS, and JavaScript (3-4 weeks)",
+            "Step 2: Build responsive websites and 2-3 small projects",
+            "Step 3: Learn a framework such as React or Next.js",
+            "Step 4: Understand backend development (Node.js, Flask, or FastAPI) and databases",
+            "Step 5: Build a portfolio website and upload your work to GitHub",
+        ],
+        "ai engineer": [
+            "Step 1: Build a strong foundation in Python programming and basic math/statistics",
+            "Step 2: Learn NumPy, Pandas, and data visualization libraries",
+            "Step 3: Practice machine learning algorithms using Scikit-learn",
+            "Step 4: Learn deep learning (PyTorch/TensorFlow) and generative AI APIs",
+        "Step 5: Build and showcase real-world AI projects",
     ],
     "data analyst": [
-        "Step 1: Microsoft Excel aur SQL queries mein maharat hasil karein",
-        "Step 2: Python (Pandas, Matplotlib) ke zariye data cleaning seekhein",
-        "Step 3: Power BI ya Tableau par interactive dashboards banayein",
-        "Step 4: 3-4 real datasets analyze karke case studies tayyar karein",
-        "Step 5: LinkedIn aur GitHub par apna data portfolio share karein",
+        "Step 1: Master Microsoft Excel and SQL queries",
+       "Step 2: Learn data cleaning and analysis using Python (Pandas, Matplotlib)",
+            "Step 3: Build interactive dashboards in Power BI or Tableau",
+            "Step 4: Analyze 3-4 real datasets and prepare case studies",
+            "Step 5: Share your data portfolio on LinkedIn and GitHub",
     ],
 }
 
@@ -52,49 +52,49 @@ def get_roadmap(goal):
     if key in ROADMAPS:
         return ROADMAPS[key]
     return [
-        f"Step 1: '{goal}' ke core concepts aur tools ki list banayein",
-        "Step 2: Online tutorials aur documentation se basics seekhein",
-        "Step 3: 2-3 practical mini-projects bana kar practice karein",
-        "Step 4: Apna kaam GitHub aur LinkedIn par portfolio ki shakal mein lagayein",
-        "Step 5: Entry-level jobs ya internships ke liye apply karna shuru karein",
+      f"Step 1: List the core concepts and tools for '{goal}'",
+            "Step 2: Learn the basics from online tutorials and official documentation",
+            "Step 3: Practice by building 2-3 hands-on mini-projects",
+            "Step 4: Showcase your work as a portfolio on GitHub and LinkedIn",
+       "Step 5: Start applying for entry-level jobs or internships",
     ]
 
 
 def main():
     st.set_page_config(page_title="CareerMate-AI", page_icon="🚀", layout="centered")
     st.title("🚀 CareerMate-AI")
-    st.caption("Apna career roadmap, skills gap aur CV tips ek jagah dekhein")
+   st.caption("Explore your career roadmap, skill gaps, and CV tips in one place")
 
-    name = st.text_input("Apna naam likhein", placeholder="Maslan: Sidra")
+    name = st.text_input("Enter your name", placeholder="For example: Sidra")
 
     goal_choice = st.selectbox(
-        "Apna career goal chunein",
+        "Choose your career goal",
         ["Web Developer", "AI Engineer", "Data Analyst", "Custom Goal"],
     )
 
     if goal_choice == "Custom Goal":
-        goal = st.text_input("Apna custom career goal likhein", placeholder="Maslan: UI/UX Designer")
+        goal = st.text_input("Enter your custom career goal", placeholder="For example: UI/UX Designer")
     else:
         goal = goal_choice
 
-    skills_text = st.text_input(
-        "Apni skills comma (,) se alag karke likhein",
-        placeholder="Maslan: python, sql, excel",
+   skills_text = st.text_input(
+        "Enter your skills separated by commas (,)",
+        placeholder="For example: python, sql, excel",
     )
 
     cv_summary = st.text_area(
-        "Apni CV summary ya experience likhein",
-        placeholder="Apne projects ya background ke baare mein 2-3 lines likhein...",
+        "Enter your CV summary or experience",
+        placeholder="Write 2-3 lines about your projects or background...",
         height=100,
     )
 
     if st.button("Generate Career Plan"):
         if not goal.strip():
-            st.warning("Please apna career goal likhein ya chunein.")
+           st.warning("Please enter or select your career goal.")
             return
 
-        display_name = name.strip() if name.strip() else "Dost"
-        st.success(f"Shukriya {display_name}! '{goal}' ke liye aapka plan tayyar hai.")
+        display_name = name.strip() if name.strip() else "Friend"
+            st.success(f"Thank you, {display_name}! Your career plan for '{goal}' is ready.")
 
         st.subheader("🗺️ Step-by-Step Career Roadmap")
         for step in get_roadmap(goal):
@@ -109,18 +109,18 @@ def main():
             matched = [skill for skill in required if skill in user_skills]
             missing = [skill for skill in required if skill not in user_skills]
 
-            st.write(f"**Matched Skills ({len(matched)}/{len(required)}):** {', '.join(matched) if matched else 'Koi nahi'}")
-            st.write(f"**Missing Skills:** {', '.join(missing) if missing else 'Koi missing nahi, bahut achha!'}")
+           st.write(f"**Matched Skills ({len(matched)}/{len(required)}):** {', '.join(matched) if matched else 'None yet'}")
+            st.write(f"**Missing Skills:** {', '.join(missing) if missing else 'No missing skills — great job!'}")
         else:
-            st.write(f"**Aapki Skills:** {', '.join(user_skills) if user_skills else 'Koi skill darj nahi ki'}")
+            st.write(f"**Your Skills:** {', '.join(user_skills) if user_skills else 'No skills entered'}")
 
         st.subheader("📝 CV Tips & Sample Summary")
         clean_cv = cv_summary.strip()
         if len(clean_cv) < 30:
-            st.write("- Apni CV summary ko thora aur detail mein likhein (kam az kam 2-3 lines).")
+           st.write("- Expand your CV summary with a bit more detail (at least 2-3 lines).")
         if not any(char.isdigit() for char in clean_cv):
-            st.write("- CV mein numbers/results shamil karein (maslan: '2 projects banaye').")
-        st.write("- Har project ke saath tools aur GitHub/portfolio link zaroor shamil karein.")
+            st.write("- Include numbers or measurable results in your CV (for example: 'Built 2 projects').")
+        st.write("- Always include the tools used and a GitHub or portfolio link for each project.")
 
         if key in CV_TEMPLATES:                             
             st.info(f"**Sample Summary ({goal}):** {CV_TEMPLATES[key]}")
