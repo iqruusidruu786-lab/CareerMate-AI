@@ -77,7 +77,7 @@ def main():
     else:
         goal = goal_choice
 
-   skills_text = st.text_input(
+    skills_text = st.text_input(
         "Enter your skills separated by commas (,)",
         placeholder="For example: python, sql, excel",
     )
