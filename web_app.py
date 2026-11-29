@@ -63,7 +63,7 @@ def get_roadmap(goal):
 def main():
     st.set_page_config(page_title="CareerMate-AI", page_icon="🚀", layout="centered")
     st.title("🚀 CareerMate-AI")
-   st.caption("Explore your career roadmap, skill gaps, and CV tips in one place")
+    st.caption("Explore your career roadmap, skill gaps, and CV tips in one place")
 
     name = st.text_input("Enter your name", placeholder="For example: Sidra")
 
